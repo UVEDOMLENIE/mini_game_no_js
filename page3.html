@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vector 21 Mini (No-JS)</title>
+    <style>
+        :root {
+            --accent-purple: #8a2be2;
+            --accent-red: #ff3e3e;
+            --text-color: #ffffff;
+            --bg-dark: #000;
+        }
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: var(--bg-dark); color: var(--text-color);
+            font-family: 'Segoe UI', sans-serif; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+        a { text-decoration: none; color: inherit; }
+        #game-window {
+            width: 1280px; height: 720px; max-width: 100vw; max-height: calc(100vw * 9 / 16);
+            border: 4px solid var(--accent-purple); position: relative; background: #000;
+            overflow: hidden; box-shadow: 0 0 50px rgba(138, 43, 226, 0.3);
+            display: block;
+        }
+        #bg-layer {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center; background: #000;
+        }
+        #bg-image { width: 100%; height: 100%; object-fit: contain; border: none; }
+        #dialogue-container {
+            position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+            width: 90%; background: rgba(5, 5, 15, 0.95); border: 2px solid var(--accent-purple);
+            border-radius: 10px; padding: 20px; box-sizing: border-box; cursor: pointer; z-index: 100;
+            display: block;
+        }
+        #name-box {
+            position: absolute; top: -18px; left: 25px; background: var(--accent-purple);
+            padding: 5px 20px; font-weight: bold; border-radius: 4px; font-size: 1.1em;
+            box-shadow: 0 0 10px var(--accent-purple);
+        }
+        #text-content { font-size: 1.3em; line-height: 1.5; text-shadow: 1px 1px 2px #000; }
+        #choices-container {
+            position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%);
+            display: flex; flex-direction: column; gap: 15px; width: 350px; z-index: 200;
+        }
+        .choice-btn {
+            background: rgba(20, 20, 40, 0.98); color: white; border: 1px solid var(--accent-purple);
+            padding: 18px; cursor: pointer; border-radius: 6px; text-align: center;
+            transition: 0.2s; font-weight: bold; font-size: 1.1em; display: block;
+        }
+        .choice-btn:hover { background: var(--accent-purple); box-shadow: 0 0 25px var(--accent-purple); }
+        #ui-layer { position: absolute; top: 20px; right: 20px; width: 180px; z-index: 150; pointer-events: none; }
+        .stress-label { font-size: 11px; letter-spacing: 2px; color: var(--accent-red); margin-bottom: 5px; font-weight: bold; }
+        .bar-outer { width: 100%; height: 8px; background: #111; border: 1px solid #333; border-radius: 4px; overflow: hidden; }
+        .bar-inner { height: 100%; background: var(--accent-red); transition: width 0.4s; }
+        #start-screen {
+            position: absolute; width: 100%; height: 100%; background: #000;
+            display: flex; justify-content: center; align-items: center; z-index: 1000;
+        }
+        .start-btn {
+            background: none; border: 2px solid var(--accent-purple); color: white;
+            padding: 25px 60px; font-size: 2.5em; cursor: pointer; transition: 0.3s;
+            font-weight: bold; border-radius: 8px; display: block; text-decoration: none;
+        }
+        .start-btn:hover { background: var(--accent-purple); box-shadow: 0 0 40px var(--accent-purple); }
+    </style>
+</head>
+<body>
+<div id="game-window">
+
+        <a href="page4.html" style="display:block; width:100%; height:100%; position:absolute; z-index:50;">
+            <div id="bg-layer"><img id="bg-image" src="server.jpg" alt=""></div>
+        </a>
+        
+    <div id="ui-layer">
+        <div class="stress-label">STRESS_LEVEL</div>
+        <div class="bar-outer"><div class="bar-inner" style="width: 10%;"></div></div>
+    </div>
+    
+        <a href="page4.html" id="dialogue-container" style="text-decoration:none; color:inherit;">
+            <div id="name-box">СИСТЕМА</div>
+            <div id="text-content">В серверной гудят машины. Посреди комнаты — терминал.</div>
+        </a>
+        
+</div>
+</body>
+</html>
